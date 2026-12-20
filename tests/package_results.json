@@ -1,0 +1,15 @@
+{
+  "browser": "158.0.8127.0",
+  "package": {
+    "open_ms": 1554,
+    "decoded": 310,
+    "large_dark_screens": 84
+  },
+  "standalone": {
+    "open_ms": 2335,
+    "decoded": 310,
+    "large_dark_screens": 84
+  },
+  "loopback_file_check": "1 accepted, 1 rejected, on-demand load OK",
+  "errors": []
+}

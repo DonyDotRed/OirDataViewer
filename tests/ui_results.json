@@ -1,0 +1,50 @@
+{
+  "screens": [
+    [
+      1440,
+      12
+    ],
+    [
+      1280,
+      12
+    ],
+    [
+      1024,
+      12
+    ],
+    [
+      768,
+      12
+    ],
+    [
+      390,
+      12
+    ],
+    [
+      360,
+      12
+    ],
+    [
+      320,
+      12
+    ]
+  ],
+  "open_ms": 1117,
+  "reference_test": "30 matched, 1 mismatch and 2 invalid inputs identified",
+  "stress": {
+    "total": 520,
+    "scanEngine": "Worker",
+    "added": 520,
+    "bytes": 147109040,
+    "ms": 11129.700000000186,
+    "beats": 579,
+    "maxGap": 282.10000000009313,
+    "search_ms": 1.4329999999981373,
+    "cache": 6,
+    "select_median_ms": 84.1999999997206,
+    "redraw_p50": 33.1999999997206,
+    "redraw_p95": 132.79999999981374,
+    "catalog": 536
+  },
+  "errors": []
+}

@@ -1,0 +1,25 @@
+{
+  "files": 16,
+  "rows": 565,
+  "tracks": 601,
+  "channels": 4101,
+  "rawValues": 513427,
+  "gridChecks": 513427,
+  "roundTrips": 446773,
+  "co60ReferenceChecks": 30,
+  "depositionChecks": 11,
+  "regionSums": 66,
+  "example": {
+    "info": {
+      "value": 0.055500712245702744,
+      "exact": true,
+      "low": 7,
+      "high": 7
+    },
+    "m": 0.055500712245702744,
+    "I": 18017.78679114928,
+    "M": 1000,
+    "E": 0.00011152180390337801,
+    "z": 1.1152180390337801e-7
+  }
+}
