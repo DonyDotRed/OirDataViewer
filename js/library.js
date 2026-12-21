@@ -125,12 +125,22 @@ async function importList(files,verify=false){
  }
 }
 async function loadDirectory(){
- if(typeof INLINE!=='undefined'||!['127.0.0.1','localhost'].includes(location.hostname))return;
+ // file:// (직접 연 HTML)과 단일 파일판(INLINE)에서는 목록을 받을 수 없으므로 건너뜀
+ if(typeof INLINE!=='undefined'||!/^https?:$/.test(location.protocol))return;
+ const local=['127.0.0.1','localhost'].includes(location.hostname);
  try{
- const resp=await fetch('./ird-list.json',{cache:'no-store'});if(!resp.ok)return;
- const files=(await resp.json()).filter(a=>validName(a.name)&&!catalog.has(a.name.slice(0,-4))).map(a=>({name:a.name,bytes:a.bytes,source:'IRData',get:async()=>{const r=await fetch('./IRData/'+encodeURIComponent(a.name),{cache:'no-store'});if(!r.ok)throw Error('원본이 없습니다.');return r.arrayBuffer()}}));
- if(files.length)await importList(files)
- }catch(e){scanStatus('폴더 자동 인식은 동봉 실행기에서 지원합니다.')}
+  // 로컬 실행기: run_local.py가 IRData 폴더를 실시간 목록으로 제공
+  // 정적 호스팅(GitHub Pages 등): 저장소의 ird-list.json(자동 생성 파일)을 사용
+  const resp=await fetch('./ird-list.json',{cache:local?'no-store':'no-cache'});if(!resp.ok)return;
+  const files=(await resp.json()).filter(a=>a&&validName(a.name)&&!catalog.has(a.name.slice(0,-4))).map(a=>({name:a.name,bytes:a.bytes,source:'IRData',get:async()=>{const r=await fetch('./IRData/'+encodeURIComponent(a.name),{cache:local?'no-store':'default'});if(!r.ok)throw Error('원본이 없습니다.');return r.arrayBuffer()}}));
+  if(!files.length)return;
+  if(local)return await importList(files);
+  // 웹 서버에서는 500여 개 파일(수십 MB)을 미리 내려받아 검사하지 않고 목록만 등록.
+  // 각 파일은 핵종을 선택할 때 내려받아 해석하며, 전체 형식 점검은 핵종 관리에서 실행.
+  for(const a of files)catalog.set(a.name.slice(0,-4),a);
+  scanStatus(`IRData ${files.length}종 등록 · 핵종을 선택할 때 내려받아 검사합니다.`);
+  nav();if(ui.tab==='data')render();
+ }catch(e){scanStatus('IRData 자동 인식 실패: '+e.message)}
 }
 function dataCSV(id){
  if(id==='rowCSV')return csv(S.nuc+'_DPUI',[['핵종','경로','화학형','µm','fA','e50 Sv/Bq','판본','기록일시'],...dataset.rows.map(r=>[S.nuc,OIR.routes[r.route],r.name,r.size,r.fa,r.e,dataset.version,dataset.stamp])]);
