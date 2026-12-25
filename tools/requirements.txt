@@ -1,0 +1,2 @@
+cryptography>=41
+beautifulsoup4>=4.12

@@ -1,0 +1,9 @@
+{
+ "format": 1,
+ "kdf": "PBKDF2-SHA256",
+ "iter": 250000,
+ "salt": "EHJxzTaZucTaXnhaCZWzRQ==",
+ "cipher": "AES-256-GCM",
+ "zip": "gzip",
+ "stamp": "2649ad8a"
+}

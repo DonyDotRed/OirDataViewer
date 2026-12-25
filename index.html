@@ -1,12 +1,70 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#086963"><title>OIR Lab · 내부피폭 선량평가</title>
-<link rel="stylesheet" href="style.css"></head>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OIR Viewer">
+  <meta name="description" content="ICRP OIR (Publications 134, 137, 141) electronic annex data viewer — web edition">
+  <title>OIR Data Viewer · ICRP 134·137·141</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/oir.css?v=1.0.0">
+  <script>
+    /* apply theme & text size before first paint (no flash) */
+    (function () { try { var s = JSON.parse(localStorage.getItem('oir.v1.settings') || '{}');
+      if (s.theme && s.theme !== 'auto') document.documentElement.setAttribute('data-theme', s.theme);
+      if (s.font) document.documentElement.style.fontSize = (100 * s.font) + '%'; } catch (e) { } })();
+  </script>
+</head>
 <body>
-<a class="skip" href="#work">본문으로 이동</a>
-<div id="veil"></div><aside id="rail"></aside>
-<div id="frame"><header id="bar"></header><main id="work" tabindex="-1"><p>내부피폭 실험실을 준비하고 있습니다.</p></main><footer>OIR Lab 1.0　·　교육 및 연구용　·　공식 기록 전 원자료와 기관 절차를 확인하세요.</footer></div>
-<nav id="bottom" aria-label="빠른 메뉴"></nav>
-<dialog id="modal"></dialog><div id="snack" role="status"></div><div id="pop" role="tooltip" hidden></div>
-<input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="many" accept=".ird,.zip" multiple hidden><input type="file" id="resume" accept=".json" hidden>
-<script src="js/engine.js"></script><script src="js/data.js"></script><script src="js/pages.js"></script><script src="js/notes.js"></script><script src="js/base.js"></script><script src="js/graphic.js"></script><script src="js/analysis.js"></script><script src="js/labs.js"></script><script src="js/wbc.js"></script><script src="js/learning.js"></script><script src="js/check.js"></script><script src="js/library.js"></script><script src="js/main.js"></script>
-</body></html>
+  <div id="boot" class="boot"><div class="loading">OIR Data Viewer…</div>
+    <noscript><p style="padding:24px">JavaScript가 필요합니다 / JavaScript is required.</p></noscript></div>
+
+  <section id="login" class="login" hidden>
+    <div id="login-card" class="login-card">
+      <div class="login-brand"><img src="assets/icon.svg" alt=""><div><b>OIR Data Viewer</b><span id="login-sub"></span></div></div>
+      <h1 id="login-title"></h1>
+      <p id="login-desc"></p>
+      <form id="login-form" autocomplete="on">
+        <input type="text" name="username" value="oir-viewer" autocomplete="username" hidden aria-hidden="true">
+        <label class="flabel" for="pw" id="pw-label"></label>
+        <input id="pw" type="password" autocomplete="current-password" required enterkeyhint="go">
+        <label class="switch"><input type="checkbox" id="remember"><span id="remember-label"></span></label>
+        <button id="login-btn" class="btn primary" type="submit"></button>
+        <div id="login-err" class="login-err" role="alert" hidden></div>
+      </form>
+      <p class="login-note" id="login-note"></p>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#/mix"><img src="assets/icon.svg" alt=""><span><b id="brand-title"></b><small id="brand-sub"></small></span></a>
+      <nav id="topnav" class="topnav" aria-label="Pages"></nav>
+      <div class="qs" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="qs" type="search" autocomplete="off" spellcheck="false" aria-controls="qs-list" enterkeyhint="search">
+        <ul id="qs-list" role="listbox" hidden></ul>
+      </div>
+      <button id="btn-search" class="ibtn" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button id="btn-help" class="ibtn" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+      <button id="btn-settings" class="ibtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button id="btn-lock" class="ibtn" type="button"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <nav id="bottomnav" class="bottomnav" aria-label="Pages"></nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/oir-core.js?v=1.0.0"></script>
+  <script src="assets/oir-i18n.js?v=1.0.0"></script>
+  <script src="assets/oir-chart.js?v=1.0.0"></script>
+  <script src="assets/oir-app.js?v=1.0.0"></script>
+</body>
+</html>
